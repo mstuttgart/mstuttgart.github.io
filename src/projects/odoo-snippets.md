@@ -13,3 +13,5 @@ Writing an Odoo module means repeating familiar patterns for models, fields and 
 ## Compatibility
 
 I use these templates with Odoo 12. Keeping them tied to that version lets me use the same conventions in VS Code and Neovim without introducing syntax from newer Odoo releases.
+
+[Open in Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=mstuttgart.odoo-snippets)
