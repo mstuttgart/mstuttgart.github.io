@@ -8,13 +8,19 @@ image: "/gibi.webp"
 alt: "A comic page in Gibi on Linux"
 ---
 
-## Reading one page at a time
+## A reader for local comics
 
-Gibi opens local comic archives directly. Fit a page to the window when reading alongside another app, or switch to fullscreen to give the artwork more room.
+Open a comic from the file manager, press **F11** for fullscreen and use **Space** to turn the page. Move the pointer to the top edge to bring the controls back.
+
+## Design philosophy
+
+Gibi follows the Unix idea of doing one thing well. I leave collection management to the file manager and focus on the experience of reading a single page. You can keep your existing folders and open a comic directly, with no import step.
+
+Small details matter here. Page 2 comes before page 10 even when filenames lack leading zeros. If a new comic fails to open, the previous page stays on screen.
 
 ## File formats
 
-The reader supports CBZ, CBT, CBR and CB7 archives containing JPEG, PNG or WebP pages.
+Gibi opens CBZ, CBT, CBR and CB7 archives containing JPEG, PNG or WebP pages.
 
 ## Architecture
 
@@ -33,3 +39,9 @@ Each window owns its reading state. The reader tracks the current page independe
 ### Turning a page
 
 The window asks Comic for the page at the chosen index. Comic returns the image bytes, which the window decodes into a GDK texture for display.
+
+### The trade-off
+
+Gibi reads pages on demand without unpacking the entire comic to disk. There’s no page cache. This keeps the loading path simple, but a large or heavily compressed page can briefly pause the interface while GTK waits for it to load.
+
+[Reading controls and format limitations](https://github.com/mstuttgart/gibi/blob/HEAD/docs/FEATURES.md)

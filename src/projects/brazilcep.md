@@ -6,9 +6,22 @@ url: "https://github.com/mstuttgart/brazilcep"
 order: 1
 ---
 
-## One interface, three providers
+## A small API for a common task
 
-An order form needs an address, but each postal service has its own response format. BrazilCEP gives Python applications a common interface to ViaCEP, ApiCEP and OpenCEP.
+When someone enters a Brazilian postal code (CEP) at checkout, the form can fill in the street, district and city. I wanted that lookup to take a single function call.
+
+```python
+from brazilcep import get_address_from_cep
+
+address = get_address_from_cep("37503-130")
+print(address["city"])  # Itajubá
+```
+
+## Design philosophy
+
+I keep the public API small and stable because applications already depend on it in production. The caller supplies a CEP and gets a dictionary back. There’s no client to initialize or HTTP session to manage.
+
+Timeouts, proxies and provider selection are available when an application needs them. The application also decides how to handle a failed lookup. A checkout form, for example, can let the customer enter an address manually.
 
 ## Architecture
 
@@ -24,3 +37,9 @@ Both entry points use the same validation rules and return the same six address 
   <div class="node"><b>Address</b><code>cep · street · complement · district · city · uf</code></div>
   <figcaption>Successful lookup. Invalid input stops the request before network access.</figcaption>
 </figure>
+
+### Keeping integrations stable
+
+Each provider has its own response format. By keeping the mapping inside BrazilCEP, I can adapt to a service change without asking every application to rewrite its form.
+
+[Installation and examples on PyPI](https://pypi.org/project/brazilcep/)
