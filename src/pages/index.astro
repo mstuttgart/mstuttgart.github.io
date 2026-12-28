@@ -1,120 +1,29 @@
 ---
+import Layout from '../Layout.astro'
+import {projects} from '../projects.js'
 const github = 'https://github.com/mstuttgart'
-const projects = [
-  ['BrazilCEP', 'Python', 'Look up Brazilian addresses by postal code through a single Python API.', github+'/brazilcep'],
-  ['Gibi', 'Linux', 'A quiet place to read comics on Linux, one page at a time.', github+'/gibi'],
-  ['Odoo Snippets', 'Editor tools', 'Shortcuts for writing Odoo 12 modules in VS Code and Neovim.', github+'/odoo-snippets'],
-  ['ESP32 Tetris', 'C++', 'Tetris on a 240 × 240 display, controlled with an analog joystick.', github+'/esp32-tetris'],
-  ['Onshape model', 'CAD', 'Explore one of my 3D designs in the Onshape viewer.', 'https://cad.onshape.com/documents/fcacf17616958d38b5376106/w/847767bc721dea7f6e9c1944/e/95ae491844e54349861c3d05']
-]
 ---
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Michell Stuttgart — Python Backend Developer</title>
-  <meta name="description" content="Python backend developer in Itajubá, Brazil. Open source software, embedded systems and 3D design."/>
-  <script is:inline>
-    try { if(localStorage.theme==='dark') document.documentElement.dataset.theme='dark' } catch {}
-  </script>
-</head>
-<body>
-<header>
-  <a class="logo" href="#" aria-label="Back to top">ms<span>_</span></a>
-  <nav><a href="#projects">Projects</a><a href={github}>GitHub</a>
-    <button aria-label="Dark mode" title="Toggle dark mode">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-        <path class="moon" d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/>
-        <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
-      </svg>
-    </button>
-  </nav>
-</header>
-<main>
+<Layout title="Python Backend Developer">
   <section class="intro">
     <div>
       <small>Itajubá, Brazil</small>
       <h1>Michell Stuttgart</h1>
       <strong>Python Backend Developer</strong>
     </div>
-    <svg class="art" viewBox="0 0 96 72" shape-rendering="crispEdges" aria-hidden="true">
-      <path fill="var(--line)" d="M1 65h94v3H1z"/>
-      <g stroke="#403c32" stroke-width="2" stroke-linejoin="round">
-        <rect x="21" y="6" width="51" height="47" rx="4" fill="#b9a582"/>
-        <rect x="21" y="6" width="45" height="47" rx="4" fill="#f3dfae"/>
-        <rect x="26" y="11" width="35" height="26" rx="3" fill="#23474a"/>
-        <path d="M31 18l5 5-5 5m8 0h8" stroke="#a7d39a" fill="none"/>
-        <path d="M46 44h13m-32 0h3"/>
-        <path fill="#ddc391" d="M26 53h39v4H26zM20 57h42l5 8H14z"/>
-        <path stroke-dasharray="3 1" d="M23 61h36"/>
-        <path fill="#d47741" d="M76 51h15l-2 14H78z"/>
-        <path fill="#85a354" d="M83 51v-7l-8-3-2-7 7 1 4 6 3-11 7-3-1 9-7 6v9z"/>
-        <path fill="#67aaa0" d="M4 55h12v10H4zM4 57H1v5h3"/>
-      </g>
-      <path stroke="var(--muted)" fill="none" d="M8 52l2-4-2-4 2-4m3 12 2-3-2-3"/>
-    </svg>
+    <img class="portrait" src="/michell.webp" alt="Michell and Mel" width="390" height="520"/>
   </section>
   <p>I build and maintain ERP software at Multidados, working mainly with Python, Odoo and PostgreSQL.</p>
   <p>Outside work, I maintain open source projects, experiment with Arduino and ESP32 boards, and design parts in Onshape for 3D printing.</p>
   <section id="projects">
     <h2>Selected projects</h2>
-    {projects.map(([name,tag,description,url])=>(
-      <a class="project" href={url}>
+    {projects.slice(0,3).map(({name,tag,description,slug})=>(
+      <a class="project" href={"/projects/"+slug+"/"}>
         <div><b>{name}</b><small>{tag}</small><span aria-hidden="true" class="arrow"></span></div>
         <div>{description}</div>
       </a>
     ))}
   </section>
+  <p><a href="/projects/">View all projects</a></p>
   <h2>Notes & experiments</h2>
   <p>I keep technical notes in <a href={github+'/til'}>til</a> and try out ideas in <a href={github+'/oficina'}>oficina</a>.</p>
-</main>
-<footer><a href={github}>GitHub</a><a href="https://www.linkedin.com/in/mstuttgart">LinkedIn</a><a href="mailto:michellstut@gmail.com">Email</a></footer>
-<script is:inline>
-  const root = document.documentElement
-  const toggle = document.querySelector('button')
-  function sync(){ toggle.setAttribute('aria-pressed', String(root.dataset.theme==='dark')) }
-  sync()
-  toggle.onclick = () => {
-    root.dataset.theme = root.dataset.theme==='dark' ? 'light' : 'dark'
-    sync()
-    try { localStorage.theme=root.dataset.theme } catch {}
-  }
-</script>
-</body>
-</html>
-<style is:global>
-  :root {--bg:#fdf6e3;--ink:#073642;--text:#405b60;--muted:#576b69;--accent:#006f69;--line:#ded8c5;--warm:#ae441a}
-  :root[data-theme=dark] {color-scheme:dark;--bg:#282828;--ink:#fbf1c7;--text:#d5c4a1;--muted:#bdae93;--accent:#8ec07c;--line:#504945;--warm:#fe8019}
-  body {background:var(--bg);color:var(--text);font:17px/1.6 system-ui,sans-serif;width:min(100% - 40px,690px);margin:auto}
-  header,nav,footer,.intro,.project div:first-child {display:flex;align-items:center}
-  header,.intro {justify-content:space-between}
-  header,footer {padding:22px 0;font-size:15px}
-  header {border-bottom:1px solid var(--line)}
-  nav,footer {gap:22px}
-  a {color:var(--accent);text-underline-offset:4px}
-  header a,footer a,.project {text-decoration:none}
-  a:hover,.project:hover b {color:var(--warm);text-decoration:underline}
-  .logo {font:bold 26px monospace;color:var(--ink)}
-  .logo span {color:var(--warm)}
-  button {display:grid;place-items:center;background:none;border:1px solid var(--line);color:var(--ink);border-radius:50%;width:37px;height:37px;cursor:pointer}
-  button:hover {border-color:var(--accent)}
-  .sun,[data-theme=dark] .moon {display:none}
-  [data-theme=dark] .sun {display:block}
-  .intro {margin:54px 0 28px}
-  .art {width:24%;max-width:152px}
-  small {color:var(--muted);font:13px monospace}
-  .intro small {text-transform:uppercase;letter-spacing:.09em}
-  h1,h2,b {color:var(--ink)}
-  h1 {font-size:clamp(27px,6vw,46px);letter-spacing:-.055em;line-height:1.15;margin:6px 0}
-  strong {color:var(--accent);font-weight:550}
-  h2 {font-size:23px;letter-spacing:-.03em;margin:42px 0 10px}
-  p {margin:12px 0}
-  .project {display:block;border-bottom:1px solid var(--line);padding:15px 0;color:var(--text);font-size:15px}
-  .project:hover {text-decoration:none;color:var(--text)}
-  .project div:first-child {gap:14px;margin-bottom:3px;font-size:18px}
-  .arrow {width:9px;height:9px;border:solid currentColor;border-width:2px 2px 0 0;position:relative;}.arrow::after{content:"";position:absolute;width:14px;height:2px;background:currentColor;right:-1px;top:-1px;transform-origin:right;transform:rotate(-45deg)} .project span {margin-left:auto;color:var(--accent)}
-  footer {margin:42px 0 20px;border-top:1px solid var(--line)}
-  @media(max-width:520px){body{font-size:16px}.intro{margin:32px 0 20px}strong{font-size:14px}nav{gap:14px}.project div:first-child{gap:8px}}
-  @media(max-width:365px){.art{display:none}}
-</style>
+</Layout>

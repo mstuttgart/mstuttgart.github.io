@@ -1,0 +1,33 @@
+---
+import Layout from '../../Layout.astro'
+import {projects} from '../../projects.js'
+import Banner from '../../Banner.astro'
+---
+<Layout title="Projects">
+  <section class="intro">
+    <div><a href="/">Home</a><h1>Projects</h1></div>
+    <svg class="art" viewBox="0 0 96 72" shape-rendering="crispEdges" aria-hidden="true">
+      <path fill="var(--line)" d="M1 65h94v3H1z"/>
+      <g stroke="#403c32" stroke-width="2" stroke-linejoin="round">
+        <rect x="21" y="6" width="51" height="47" rx="4" fill="#b9a582"/>
+        <rect x="21" y="6" width="45" height="47" rx="4" fill="#f3dfae"/>
+        <rect x="26" y="11" width="35" height="26" rx="3" fill="#23474a"/>
+        <path d="M31 18l5 5-5 5m8 0h8" stroke="#a7d39a" fill="none"/>
+        <path d="M46 44h13m-32 0h3"/>
+        <path fill="#ddc391" d="M26 53h39v4H26zM20 57h42l5 8H14z"/>
+        <path stroke-dasharray="3 1" d="M23 61h36"/>
+        <path fill="#d47741" d="M76 51h15l-2 14H78z"/>
+        <path fill="#85a354" d="M83 51v-7l-8-3-2-7 7 1 4 6 3-11 7-3-1 9-7 6v9z"/>
+        <path fill="#67aaa0" d="M4 55h12v10H4zM4 57H1v5h3"/>
+      </g>
+      <path stroke="var(--muted)" fill="none" d="M8 52l2-4-2-4 2-4m3 12 2-3-2-3"/>
+    </svg>
+  </section>
+  <div class="grid">
+    {projects.map(p => <a class="card" href={'/projects/'+p.slug+'/'}>
+      <Banner p={p}/>
+      <h2>{p.name}</h2>
+      <div>{p.description}</div>
+    </a>)}
+  </div>
+</Layout>

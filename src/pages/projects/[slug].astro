@@ -1,0 +1,21 @@
+---
+import Layout from '../../Layout.astro'
+import Banner from '../../Banner.astro'
+import { projects } from '../../projects.js'
+export function getStaticPaths() {
+  return projects.map(p => ({ params: {slug:p.slug}, props:{p} }))
+}
+const {p} = Astro.props
+const {Content} = p
+---
+<Layout title={p.name} description={p.description}>
+  <article>
+    <a href="/projects/">All projects</a>
+    <h1>{p.name}</h1>
+    <small>{p.tag}</small>
+    <p>{p.description}</p>
+    <Banner p={p}/>
+    <Content/>
+    <a class="source" href={p.url}>{p.slug==='onshape'?'Open in Onshape':'View on GitHub'}</a>
+  </article>
+</Layout>

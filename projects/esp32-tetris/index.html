@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ESP32 Tetris · Michell Stuttgart</title><meta name="description" content="Tetris on a 240 × 240 display, controlled with an analog joystick."><script>
+    try { if(localStorage.theme==='dark') document.documentElement.dataset.theme='dark' } catch {}
+  </script><style>:root{--bg:#fdf6e3;--ink:#073642;--text:#405b60;--muted:#576b69;--accent:#006f69;--line:#ded8c5;--warm:#ae441a}:root[data-theme=dark]{color-scheme:dark;--bg:#282828;--ink:#fbf1c7;--text:#d5c4a1;--muted:#bdae93;--accent:#8ec07c;--line:#504945;--warm:#fe8019}body{background:var(--bg);color:var(--text);width:min(100% - 40px,690px);margin:auto;font:17px/1.6 system-ui,sans-serif}header,nav,footer,.intro,.project div:first-child{align-items:center;display:flex}header,.intro{justify-content:space-between}header,footer{padding:22px 0;font-size:15px}header{border-bottom:1px solid var(--line)}nav,footer{gap:22px}a{color:var(--accent);text-underline-offset:4px}header a,footer a,.project{text-decoration:none}a:hover,.project:hover b{color:var(--warm);text-decoration:underline}.logo{color:var(--ink);font:700 26px monospace}.logo span{color:var(--warm)}button{border:1px solid var(--line);color:var(--ink);cursor:pointer;background:0 0;border-radius:50%;place-items:center;width:37px;height:37px;display:grid}button:hover{border-color:var(--accent)}.sun,[data-theme=dark] .moon{display:none}[data-theme=dark] .sun{display:block}.intro{margin:54px 0 28px}.art{width:24%;max-width:152px}small{color:var(--muted);font:13px monospace}.intro small{text-transform:uppercase;letter-spacing:.09em}h1,h2,b{color:var(--ink)}h1{letter-spacing:-.055em;margin:6px 0;font-size:clamp(27px,6vw,46px);line-height:1.15}strong{color:var(--accent);font-weight:550}h2{letter-spacing:-.03em;margin:42px 0 10px;font-size:23px}p{margin:12px 0}.project{border-bottom:1px solid var(--line);color:var(--text);padding:15px 0;font-size:15px;display:block}.project:hover{color:var(--text);text-decoration:none}.project div:first-child{gap:14px;margin-bottom:3px;font-size:18px}.arrow{border:2px solid;border-width:2px 2px 0 0;width:9px;height:9px;position:relative;transform:rotate(45deg)}.arrow:after{content:"";transform-origin:100%;background:currentColor;width:14px;height:2px;position:absolute;top:-1px;right:-1px;transform:rotate(-45deg)}.project span{color:var(--accent);margin-left:auto}footer{border-top:1px solid var(--line);margin:42px 0 20px}@media (width<=520px){body{font-size:16px}.intro{margin:32px 0 20px}strong{font-size:14px}nav{gap:14px}.project div:first-child{gap:8px}}@media (width<=365px){.art{display:none}}.portrait{border:3px solid var(--bg);outline:1px solid var(--line);border-radius:48%;width:23%;max-width:142px;height:auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px;display:grid}.card{color:var(--text);font-size:15px;text-decoration:none}.card h2{margin:12px 0 4px;font-size:20px}.card:hover{color:var(--text);text-decoration:none}.card:hover h2{color:var(--accent);text-decoration:underline}.card:hover .banner{outline:2px solid var(--accent);outline-offset:3px}.banner{aspect-ratio:2;object-fit:cover;border-radius:12px;width:100%;display:block}.gibi{object-position:50% 34%}article{margin:36px 0}article h1{margin:18px 0}article .banner{max-height:410px;margin:26px 0}article img.banner{object-fit:contain;aspect-ratio:auto;background:var(--line)}table{border-collapse:collapse;text-align:left;width:100%;font-size:clamp(13px,3vw,16px)}td,th{border-bottom:1px solid var(--line);padding:8px 5px}.source{margin-top:24px;font-weight:700;display:inline-block}@media (width<=560px){.grid{grid-template-columns:1fr}.portrait{width:25%}.intro{gap:10px}}
+</style></head><body><header><a class="logo" href="/" aria-label="Back to top">ms<span>_</span></a><nav><a href="/projects/">Projects</a><a href="https://github.com/mstuttgart">GitHub</a><button aria-label="Dark mode" title="Toggle dark mode"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path class="moon" d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"></path><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"></path></g></svg></button></nav></header><main><article><a href="/projects/">All projects</a><h1>ESP32 Tetris</h1><small>C++</small><p>Tetris on a 240 × 240 display, controlled with an analog joystick.</p><img class="banner esp32-tetris" src="/esp.webp" alt="Breadboard prototype with an ESP32, a joystick and a color display"><h2 id="building-the-prototype">Building the prototype</h2>
+<p>A breadboard connects an ESP32 DevKit V1 to a KY-023 joystick and an ST7789 display. The joystick provides two analog axes. The display uses hardware SPI to draw the board on a 240 × 240 pixel screen.</p>
+<h2 id="signal-path">Signal path</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Interface</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KY-023</td>
+<td>ADC1, GPIO 34 and 35</td>
+<td>Read the two axes</td>
+</tr>
+<tr>
+<td>ESP32</td>
+<td>C++ game loop</td>
+<td>Update the board at 60 FPS</td>
+</tr>
+<tr>
+<td>ST7789</td>
+<td>SPI</td>
+<td>Display the current frame</td>
+</tr>
+</tbody>
+</table>
+<p>The repository includes the full wiring table and firmware.</p>
+<a class="source" href="https://github.com/mstuttgart/esp32-tetris">View on GitHub</a></article></main><footer><a href="https://github.com/mstuttgart">GitHub</a><a href="https://www.linkedin.com/in/mstuttgart">LinkedIn</a><a href="mailto:michellstut@gmail.com">Email</a></footer><script>
+  const root = document.documentElement
+  const toggle = document.querySelector('button')
+  function sync(){ toggle.setAttribute('aria-pressed', String(root.dataset.theme==='dark')) }
+  sync()
+  toggle.onclick = () => {
+    root.dataset.theme = root.dataset.theme==='dark' ? 'light' : 'dark'
+    sync()
+    try { localStorage.theme=root.dataset.theme } catch {}
+  }
+</script></body></html>
